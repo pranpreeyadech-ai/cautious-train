@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระเบียบการวางบิล และการเข้าจัดส่งสินค้า - บริษัท ซัน โอเปอเรชั่น จำกัด</title>
+    <!-- Google Fonts: Sarabun & Kanit for professional Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Kanit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS rules for printing to ensure it looks pristine on A4 */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-border {
+                border: 1px solid #d1d5db !important;
+            }
+            .page-break-before {
+                page-break-before: always;
+            }
+            .shadow-lg, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen pb-12">
+
+    <!-- Sticky Toolbar (Not printed) -->
+    <div class="no-print bg-white border-b border-gray-200 py-3 px-4 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-3 h-3 rounded-full bg-brand-600 animate-pulse"></span>
+                <span class="text-xs font-heading font-medium text-gray-500 uppercase tracking-wider">โหมดการแสดงผลอย่างเป็นทางการ</span>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-heading font-semibold text-sm rounded-lg shadow transition duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm0 0v-9a2 2 0 012-2h2a2 2 0 012 2v9m-4 0h.01" />
+                    </svg>
+                    พิมพ์เอกสาร / บันทึก PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container styled like an A4 page -->
+    <main class="max-w-4xl mx-auto bg-white my-6 sm:my-10 p-6 sm:p-12 shadow-lg border-t-8 border-brand-700 relative overflow-hidden print-border">
+        
+        <!-- Header Section -->
+        <header class="flex flex-col md:flex-row items-center justify-between border-b-2 border-brand-100 pb-8 mb-8 gap-6">
+            <div class="flex items-center gap-5">
+                <!-- Formal Red & White Cat & Dog Logo -->
+                <div class="w-20 h-20 bg-brand-700 rounded-2xl flex items-center justify-center shadow-md relative group flex-shrink-0">
+                    <svg viewBox="0 0 100 100" class="w-16 h-16 text-white" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Shield shape/Border -->
+                        <path d="M50 8C70 8 88 18 88 45C88 70 50 92 50 92C50 92 12 70 12 45C12 18 30 8 50 8Z" stroke="white" stroke-width="4" fill="none"/>
+                        <!-- Dog Silhouette (Left) -->
+                        <path d="M28 60 C28 50, 32 40, 42 38 C45 37, 48 40, 48 44 C48 52, 42 58, 38 62 C34 66, 28 66, 28 60 Z" fill="white"/>
+                        <path d="M35 40 L30 32 L38 35 Z" fill="white"/> <!-- Ear -->
+                        <!-- Cat Silhouette (Right) -->
+                        <path d="M72 60 C72 52, 68 44, 58 42 C55 41, 52 44, 52 48 C52 54, 58 58, 62 62 C66 66, 72 66, 72 60 Z" fill="white"/>
+                        <path d="M65 42 L68 34 L59 38 Z" fill="white"/> <!-- Ear -->
+                        <path d="M67 62 C69 64, 73 66, 77 64" stroke="white" stroke-width="2" stroke-linecap="round"/> <!-- Tail -->
+                        <!-- Small Heart in the center to represent connection & care -->
+                        <path d="M50 48 C50 46.5, 48.5 45, 47 45 C45 45, 44 46.5, 44 48 C44 51, 50 54, 50 54 C50 54, 56 51, 56 48 C56 46.5, 55 45, 53 45 C51.5 45, 50 46.5, 50 48 Z" fill="#ef4444"/>
+                    </svg>
+                    <!-- Sub-badge -->
+                    <span class="absolute -bottom-1 -right-1 bg-white border-2 border-brand-700 text-brand-700 text-[9px] font-bold px-1.5 py-0.2 rounded-full font-heading">SOP</span>
+                </div>
+                
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-bold text-brand-800 tracking-tight">บริษัท ซัน โอเปอเรชั่น จำกัด</h1>
+                    <p class="text-sm font-heading font-medium text-gray-500 uppercase tracking-widest mt-1">SUN OPERATION CO., LTD.</p>
+                    <div class="h-1 w-20 bg-brand-600 mt-2"></div>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-right bg-brand-50 border border-brand-100 p-3.5 rounded-xl min-w-[220px]">
+                <h2 class="text-brand-800 font-heading font-semibold text-lg">เอกสารระเบียบปฏิบัติ</h2>
+                <p class="text-xs text-gray-500 mt-0.5">แผนกจัดซื้อและแผนกบัญชี</p>
+                <span class="inline-block mt-2 px-3 py-1 bg-brand-600 text-white font-heading font-medium text-xs rounded-full">อัปเดตล่าสุด: พฤษภาคม 2569</span>
+            </div>
+        </header>
+
+        <!-- Document Title -->
+        <div class="text-center mb-10">
+            <h2 class="text-xl sm:text-2xl font-heading font-bold text-gray-950 inline-block border-b-4 border-brand-600 pb-2">
+                ระเบียบการวางบิล และการเข้าจัดส่งสินค้า
+            </h2>
+        </div>
+
+        <div class="space-y-10">
+            
+            <!-- SECTION 1: Documents Required -->
+            <section class="relative">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-heading font-bold text-base shadow-sm">1</span>
+                    <h3 class="text-lg font-heading font-semibold text-brand-800">เอกสารที่ใช้สำหรับวางบิล</h3>
+                </div>
+                
+                <p class="text-gray-600 mb-4 text-sm pl-11">กรุณาจัดเตรียมเอกสารต้นฉบับให้ครบถ้วนและเรียงลำดับ ดังนี้</p>
+                
+                <div class="pl-0 sm:pl-11 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg hover:bg-brand-50/50 transition duration-150 border border-gray-100">
+                        <span class="text-brand-600 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span>
+                        <div>
+                            <span class="font-medium text-gray-900 block text-sm">ต้นฉบับใบวางบิล</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg hover:bg-brand-50/50 transition duration-150 border border-gray-100">
+                        <span class="text-brand-600 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span>
+                        <div>
+                            <span class="font-medium text-gray-900 block text-sm">ต้นฉบับใบเสร็จรับเงิน</span>
+                            <span class="text-xs text-gray-500">(ต้องลงลายเซ็นผู้รับเงินเรียบร้อย)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg hover:bg-brand-50/50 transition duration-150 border border-gray-100">
+                        <span class="text-brand-600 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span>
+                        <div>
+                            <span class="font-medium text-gray-900 block text-sm">ต้นฉบับใบส่งสินค้า / ใบแจ้งหนี้</span>
+                            <span class="text-xs text-gray-500">(ลงลายเซ็นผู้รับและผู้ส่งสินค้าครบถ้วน)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg hover:bg-brand-50/50 transition duration-150 border border-gray-100">
+                        <span class="text-brand-600 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span>
+                        <div>
+                            <span class="font-medium text-gray-900 block text-sm">ต้นฉบับใบกำกับภาษี</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-red-50 rounded-lg border border-red-200 col-span-1 md:col-span-2">
+                        <span class="text-red-600 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg></span>
+                        <div>
+                            <span class="font-semibold text-brand-900 block text-sm">สำเนาใบสั่งซื้อ (PO) ที่ได้รับการอนุมัติแล้วทุกครั้ง</span>
+                            <span class="text-xs text-brand-700 font-medium">**สำคัญมาก: หากไม่มีแนบ จะไม่สามารถดำเนินเรื่องวางบิลได้ในทุกกรณี</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Specific Documents -->
+                <div class="pl-0 sm:pl-11 mt-4">
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <h4 class="font-heading font-semibold text-gray-800 text-sm mb-3 flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-brand-600"></span>
+                            เอกสารเพิ่มเติมเฉพาะกรณี (ถ้ามี):
+                        </h4>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <div class="flex justify-between border-b border-dashed border-gray-200 pb-1.5">
+                                <span class="font-medium text-gray-900">1. กรณีซื้อวัตถุดิบ</span>
+                                <span class="text-brand-700 font-medium">ต้องแนบ “บิลตราชั่งรับวัตถุดิบหน้าโรงงาน” ทุกครั้ง</span>
+                            </div>
+                            <div class="flex justify-between border-b border-dashed border-gray-200 pb-1.5">
+                                <span class="font-medium text-gray-900">2. กรณีงานบริการ / รับจ้าง</span>
+                                <span class="text-brand-700 font-medium">แนบ “ซองติดแสตมป์” สำหรับส่งหนังสือรับรองหัก ณ ที่จ่ายกลับ</span>
+                            </div>
+                            <div class="flex justify-between pb-0.5">
+                                <span class="font-medium text-gray-900">3. กรณีค้าขายครั้งแรก</span>
+                                <span class="text-brand-700 font-medium">แนบ “สำเนาหน้าสมุดบัญชี (Book bank)”, หนังสือรับรอง, ภพ.20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Submission Steps -->
+            <section class="relative">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-heading font-bold text-base shadow-sm">2</span>
+                    <h3 class="text-lg font-heading font-semibold text-brand-800">ขั้นตอนการส่งเอกสารวางบิล</h3>
+                </div>
+
+                <div class="pl-0 sm:pl-11 space-y-4">
+                    <!-- Step 2.1 Scan to Email -->
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 bg-brand-100 text-brand-800 font-heading text-xs font-semibold rounded-md">ขั้นตอนที่ 2.1</span>
+                            <h4 class="font-heading font-semibold text-gray-900 text-sm">ส่งไฟล์สแกนทางอีเมล (เพื่อตรวจสอบก่อน)</h4>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-3">กรุณาสแกนเอกสารให้ครบถ้วน ชัดเจน และส่งอีเมลพร้อมกันมายังรายชื่ออีเมลผู้รับ ดังต่อไปนี้:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <a href="mailto:Isaree.Ch@sunoperation.co.th" class="flex items-center gap-2 p-2 bg-gray-50 hover:bg-brand-50 rounded border border-gray-100 transition duration-150">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                <span class="font-medium text-gray-800">Isaree.Ch@sunoperation.co.th</span>
+                            </a>
+                            <a href="mailto:Laila@sunoperation.co.th" class="flex items-center gap-2 p-2 bg-gray-50 hover:bg-brand-50 rounded border border-gray-100 transition duration-150">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                <span class="font-medium text-gray-800">Laila@sunoperation.co.th</span>
+                            </a>
+                            <a href="mailto:pranpreeya.de@sunoperation.co.th" class="flex items-center gap-2 p-2 bg-gray-50 hover:bg-brand-50 rounded border border-gray-100 transition duration-150">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                <span class="font-medium text-gray-800">pranpreeya.de@sunoperation.co.th</span>
+                            </a>
+                            <a href="mailto:Kanyarak.Ch@sunoperation.co.th" class="flex items-center gap-2 p-2 bg-gray-50 hover:bg-brand-50 rounded border border-gray-100 transition duration-150">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                <span class="font-medium text-gray-800">Kanyarak.Ch@sunoperation.co.th</span>
+                            </a>
+                        </div>
+                        <p class="text-xs font-semibold text-brand-700 mt-2.5 flex items-center gap-1.5">
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-600 animate-ping"></span>
+                            * เมื่อจัดส่งไฟล์สแกนเรียบร้อยแล้ว ให้รีบส่งเอกสารตัวจริงตามมาทันที
+                        </p>
+                    </div>
+
+                    <!-- Step 2.2 Physical Mail -->
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 bg-brand-100 text-brand-800 font-heading text-xs font-semibold rounded-md">ขั้นตอนที่ 2.2</span>
+                            <h4 class="font-heading font-semibold text-gray-900 text-sm">จัดส่งเอกสารตัวจริงทางไปรษณีย์</h4>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-2">จัดส่งเอกสารต้นฉบับทั้งหมดทางไปรษณีย์ หรือ EMS มาตามที่อยู่จัดส่งนี้:</p>
+                        
+                        <!-- Address Card (Easy to copy or print for labels) -->
+                        <div class="bg-gray-50 border border-brand-200/60 rounded-lg p-3 relative group">
+                            <span class="absolute top-2 right-2 text-[10px] font-heading font-semibold px-2 py-0.5 bg-brand-700 text-white rounded uppercase tracking-wider">ที่อยู่จัดส่ง</span>
+                            <p class="text-sm font-semibold text-gray-800">แผนกบัญชี บริษัท ซัน โอเปอเรชั่น จำกัด</p>
+                            <p class="text-sm text-gray-700 mt-1">45 หมู่ 4 ตำบลโคกแย้ อำเภอหนองแค จังหวัดสระบุรี 18230</p>
+                            <div class="flex items-center gap-1.5 mt-2 text-xs font-medium text-gray-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1.3 1.3 0 01-.321.988l-1.305 1.305a1.14 1.14 0 00-.233.748c.07 1.229.45 2.388 1.062 3.382a1.14 1.14 0 00.748.233l1.305-1.305a1.3 1.3 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                เบอร์โทร: <span class="text-gray-900 font-semibold select-all">098-259-4377</span>
+                            </div>
+                        </div>
+
+                        <!-- Important Deadline Highlight -->
+                        <div class="mt-3 bg-red-700 text-white p-3 rounded-lg text-xs flex items-center justify-between shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 animate-pulse text-white flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                <span><strong>กำหนดส่ง:</strong> เอกสารจริงต้องถึงภายใน<strong>ไม่เกินวันที่ 5 ของเดือน</strong></span>
+                            </div>
+                            <span class="text-[10px] bg-white text-brand-800 font-bold px-1.5 py-0.5 rounded ml-2 text-right">หากส่งล่าช้า จะเลื่อนการจ่ายเงินเป็นรอบเดือนถัดไป</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Business Hours & Delivery Regs -->
+            <section class="relative">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-700 text-white font-heading font-bold text-base shadow-sm">3</span>
+                    <h3 class="text-lg font-heading font-semibold text-brand-800">เวลาให้บริการและการรับสินค้า</h3>
+                </div>
+
+                <div class="pl-0 sm:pl-11 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Business Hours -->
+                    <div class="border border-brand-100 rounded-xl p-4 bg-brand-50/40">
+                        <h4 class="font-heading font-semibold text-brand-900 text-sm mb-2 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            วันและเวลาการเข้าจัดส่งพร้อมวางบิล:
+                        </h4>
+                        <div class="space-y-1.5 text-sm text-gray-800 font-medium mt-3">
+                            <div class="flex justify-between border-b border-brand-100/50 pb-1.5">
+                                <span>ช่วงเช้า:</span>
+                                <span class="text-brand-800 font-semibold">08.30 – 11.30 น.</span>
+                            </div>
+                            <div class="flex justify-between pb-1">
+                                <span>ช่วงบ่าย:</span>
+                                <span class="text-brand-800 font-semibold">13.00 – 16.00 น.</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-500 mt-4 leading-relaxed italic">*หมายเหตุ: บัญชีผู้รับเงินที่ไม่ใช่ธนาคารกรุงเทพ อาจมีค่าธรรมเนียมการโอนตามเงื่อนไขของทางธนาคาร</p>
+                    </div>
+
+                    <!-- Delivery regulations checklist -->
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <h4 class="font-heading font-semibold text-gray-900 text-sm mb-2">ระเบียบการเข้าจัดส่ง / โหลดสินค้า:</h4>
+                        <ul class="space-y-1.5 text-xs text-gray-700">
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-brand-600 font-bold">•</span>
+                                <span>แจ้งทะเบียนรถ และชื่อพนักงานขับรถล่วงหน้า</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-brand-600 font-bold">•</span>
+                                <span>ส่งเอกสารจัดส่งสินค้า / Invoice / COA ล่วงหน้า</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-brand-600 font-bold">•</span>
+                                <span>พนักงานต้องแต่งกายสุภาพ (สวมรองเท้าหุ้มส้น และกางเกงขายาวเท่านั้น)</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-brand-600 font-bold">•</span>
+                                <span class="text-brand-700 font-semibold">ห้ามสูบบุหรี่ภายในพื้นที่โรงงานโดยเด็ดขาด</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-brand-600 font-bold">•</span>
+                                <span>ปฏิบัติตามกฎความปลอดภัยและขับรถตามความเร็วที่กำหนดอย่างเคร่งครัด</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-brand-600 font-bold">•</span>
+                                <span>กรุณารอเจ้าหน้าที่อนุญาตก่อนเข้าพื้นที่โหลดสินค้าทุกครั้ง</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PPE Equipment (If loading cargo) -->
+                <div class="pl-0 sm:pl-11 mt-4">
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+                        <h4 class="font-heading font-semibold text-red-900 text-sm mb-3 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                            กรณีเข้าดำเนินการโหลดสินค้า (พนักงานต้องสวมอุปกรณ์ PPE ครบถ้วน):
+                        </h4>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-white p-2.5 rounded-lg border border-red-100 shadow-sm">
+                                <div class="text-brand-700 font-semibold text-xs font-heading">1. รองเท้านิรภัย</div>
+                                <div class="text-[10px] text-gray-500 mt-0.5">(Safety Shoes)</div>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-red-100 shadow-sm">
+                                <div class="text-brand-700 font-semibold text-xs font-heading">2. หมวกนิรภัย</div>
+                                <div class="text-[10px] text-gray-500 mt-0.5">(Safety Helmet)</div>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-red-100 shadow-sm">
+                                <div class="text-brand-700 font-semibold text-xs font-heading">3. เสื้อสะท้อนแสง</div>
+                                <div class="text-[10px] text-gray-500 mt-0.5">(High Vis Vest - ถ้ามี)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Tax Billing Info & Contacts -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t-2 border-brand-100 pt-6">
+                <!-- Tax Invoice Info -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h4 class="font-heading font-semibold text-gray-900 text-sm mb-3 flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        ข้อมูลสำหรับออกใบกำกับภาษี
+                    </h4>
+                    <div class="space-y-1.5 text-xs text-gray-700">
+                        <p><strong class="text-gray-900 block">ชื่อบริษัท:</strong> บริษัท ซัน โอเปอเรชั่น จำกัด</p>
+                        <p><strong class="text-gray-900 block">เลขประจำตัวผู้เสียภาษี:</strong> <span class="font-semibold text-brand-800 select-all">0105567195884</span></p>
+                        <p><strong class="text-gray-900 block">ที่อยู่จดทะเบียน:</strong> 45 หมู่ 4 ตำบลโคกแย้ อำเภอหนองแค จังหวัดสระบุรี 18230</p>
+                    </div>
+                </div>
+
+                <!-- Contact Departments -->
+                <div class="bg-brand-50/50 p-4 rounded-xl border border-brand-100 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-heading font-semibold text-brand-900 text-sm mb-3 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1.3 1.3 0 01-.321.988l-1.305 1.305a1.14 1.14 0 00-.233.748c.07 1.229.45 2.388 1.062 3.382a1.14 1.14 0 00.748.233l1.305-1.305a1.3 1.3 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                            เบอร์โทรติดต่อแผนกต่างๆ
+                        </h4>
+                        <div class="space-y-2.5 mt-2">
+                            <div class="flex items-center justify-between text-xs bg-white p-2 rounded border border-brand-100">
+                                <span class="font-semibold text-gray-800">แผนกจัดซื้อ:</span>
+                                <a href="tel:0944741491" class="text-brand-800 font-bold hover:underline select-all">094-474-1491</a>
+                            </div>
+                            <div class="flex items-center justify-between text-xs bg-white p-2 rounded border border-brand-100">
+                                <span class="font-semibold text-gray-800">แผนกบัญชี:</span>
+                                <a href="tel:0982594377" class="text-brand-800 font-bold hover:underline select-all">098-259-4377</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center text-xs font-heading font-medium text-brand-700 pt-3">
+                        ขอขอบคุณสำหรับความร่วมมือที่ดีเสมอมา
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer Background Accent (Professional Mascot Art) -->
+        <div class="absolute bottom-4 right-4 opacity-5 pointer-events-none no-print">
+            <svg viewBox="0 0 100 100" class="w-48 h-48 text-brand-700" fill="currentColor">
+                <path d="M28 60 C28 50, 32 40, 42 38 C45 37, 48 40, 48 44 C48 52, 42 58, 38 62 C34 66, 28 66, 28 60 Z"/>
+                <path d="M72 60 C72 52, 68 44, 58 42 C55 41, 52 44, 52 48 C52 54, 58 58, 62 62 C66 66, 72 66, 72 60 Z"/>
+            </svg>
+        </div>
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="text-center text-xs text-gray-400 mt-6 no-print">
+        <p>© 2026 บริษัท ซัน โอเปอเรชั่น จำกัด. สงวนสิทธิ์ตามกฎหมาย.</p>
+    </footer>
+
+</body>
+</html>
